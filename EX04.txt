@@ -1,0 +1,8 @@
+Vấn đề với LIKE
+LIKE '%keyword%' → Index không dùng được vì ký tự % ở đầu làm MySQL phải quét toàn bộ chuỗi.
+
+Giải pháp khắc phục
+Sử dụng Full-text Search:
+CREATE FULLTEXT INDEX idx_drugname_fulltext ON Pharmacy_Inventory(Drug_Name);
+
+→ Cho phép tìm kiếm gần đúng nhanh hơn, hỗ trợ nhiều dạng từ khóa.
